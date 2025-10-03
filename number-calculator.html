@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            padding: 50px;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        .feedback {
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        .guesses {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Number Guessing Game</h1>
+    <p>Guess a number between 1 and 100</p>
+
+    <input type="number" id="guessInput" placeholder="Enter your guess" min="1" max="100">
+    <button id="submitButton">Submit Guess</button>
+
+    <div class="feedback" id="feedback"></div>
+    <div class="attempts" id="attemptsDisplay">Attempts: 0</div>
+    <div class="guesses" id="previousGuesses">Previous guesses: None</div>
+    <button id="resetButton" style="display:none;">Restart Game</button>
+
+    <script>
+        let targetNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+        let userGuesses = [];
+        let gameOver = false;
+
+        const guessInput = document.getElementById('guessInput');
+        const submitButton = document.getElementById('submitButton');
+        const feedback = document.getElementById('feedback');
+        const attemptsDisplay = document.getElementById('attemptsDisplay');
+        const previousGuesses = document.getElementById('previousGuesses');
+        const resetButton = document.getElementById('resetButton');
+
+        function checkGuess() {
+            if (gameOver) return;
+
+            let guess = parseInt(guessInput.value);
+
+            if (!guess || guess < 1 || guess > 100) {
+                feedback.textContent = "Please enter a valid number between 1 and 100.";
+                return;
+            }
+
+            attempts++;
+            userGuesses.push(guess);
+
+            attemptsDisplay.textContent = "Attempts: " + attempts;
+            previousGuesses.textContent = "Previous guesses: " + userGuesses.join(", ");
+
+            if (guess === targetNumber) {
+                feedback.textContent = "Congratulations! You guessed the number!";
+                gameOver = true;
+                resetButton.style.display = "inline-block";
+            } else if (guess < targetNumber) {
+                feedback.textContent = "Too low! Try again.";
+            } else {
+                feedback.textContent = "Too high! Try again.";
+            }
+
+            guessInput.value = "";
+            guessInput.focus();
+        }
+
+        function resetGame() {
+            targetNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            userGuesses = [];
+            gameOver = false;
+            feedback.textContent = "";
+            attemptsDisplay.textContent = "Attempts: 0";
+            previousGuesses.textContent = "Previous guesses: None";
+            resetButton.style.display = "none";
+            guessInput.value = "";
+            guessInput.focus();
+        }
+
+        submitButton.addEventListener('click', checkGuess);
+        resetButton.addEventListener('click', resetGame);
+
+        guessInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkGuess();
+        });
+    </script>
+</body>
+
+</html>

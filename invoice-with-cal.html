@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #f4f4f4;
+        }
+
+        input {
+            width: 90%;
+            padding: 4px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Invoice Generator</h2>
+
+    <!-- Input Section -->
+    <div>
+        <input type="text" id="itemName" placeholder="Item Name">
+        <input type="number" id="quantity" placeholder="Quantity" min="1">
+        <input type="number" id="price" placeholder="Price per Unit" min="1">
+        <input type="number" id="discount" placeholder="Discount %" min="0" max="100">
+        <button class="btn" onclick="addItem()">Add Item</button>
+        <button class="btn" onclick="resetInvoice()">Reset</button>
+    </div>
+
+    <!-- Output Section -->
+    <table id="invoiceTable">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Price</th>
+                <th>Discount %</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h3 id="subtotal">Subtotal: 0</h3>
+    <h3 id="tax">Tax (10%): 0</h3>
+    <h3 id="grandTotal">Grand Total: 0</h3>
+
+    <script>
+        let items = [];
+        const TAX_RATE = 0.10; // 10%
+
+        function addItem() {
+            let name = document.getElementById('itemName').value.trim();
+            let qty = parseFloat(document.getElementById('quantity').value);
+            let price = parseFloat(document.getElementById('price').value);
+            let discount = parseFloat(document.getElementById('discount').value) || 0;
+
+            if (!name || qty <= 0 || price <= 0) {
+                alert("Please enter valid values!");
+                return;
+            }
+            if (discount < 0 || discount > 100) {
+                alert("Discount must be between 0 and 100");
+                return;
+            }
+
+            let total = qty * price;
+            let discountAmount = (total * discount) / 100;
+            total = total - discountAmount;
+
+            items.push({ name, qty, price, discount, total });
+            renderTable();
+            clearInputs();
+        }
+
+        function renderTable() {
+            let tbody = document.querySelector("#invoiceTable tbody");
+            tbody.innerHTML = "";
+            let subtotal = 0;
+
+            items.forEach(item => {
+                subtotal += item.total;
+                let row = `<tr>
+          <td>${item.name}</td>
+          <td>${item.qty}</td>
+          <td>${item.price.toFixed(2)}</td>
+          <td>${item.discount}%</td>
+          <td>${item.total.toFixed(2)}</td>
+        </tr>`;
+                tbody.innerHTML += row;
+            });
+
+            let tax = subtotal * TAX_RATE;
+            let grandTotal = subtotal + tax;
+
+            document.getElementById("subtotal").innerText = `Subtotal: ${subtotal.toFixed(2)}`;
+            document.getElementById("tax").innerText = `Tax (10%): ${tax.toFixed(2)}`;
+            document.getElementById("grandTotal").innerText = `Grand Total: ${grandTotal.toFixed(2)}`;
+        }
+
+        function clearInputs() {
+            document.getElementById('itemName').value = "";
+            document.getElementById('quantity').value = "";
+            document.getElementById('price').value = "";
+            document.getElementById('discount').value = "";
+        }
+
+        function resetInvoice() {
+            items = [];
+            renderTable();
+        }
+    </script>
+</body>
+
+</html>l̥l̥

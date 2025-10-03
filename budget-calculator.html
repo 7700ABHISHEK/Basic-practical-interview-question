@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Budget Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input,
+        button {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        .summary {
+            margin-top: 15px;
+        }
+
+        .expense {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Budget Tracker</h2>
+
+    <!-- Set Budget -->
+    <input type="number" id="budgetInput" placeholder="Enter budget">
+    <button onclick="setBudget()">Set Budget</button>
+    <p>Total Budget: ₹<span id="totalBudget">0</span></p>
+
+    <!-- Add Expense -->
+    <input type="text" id="expenseTitle" placeholder="Expense title">
+    <input type="number" id="expenseAmount" placeholder="Amount">
+    <button onclick="addExpense()">Add Expense</button>
+
+    <!-- Summary -->
+    <div class="summary">
+        <p>Total Expenses: ₹<span id="totalExpenses">0</span></p>
+        <p>Remaining Balance: ₹<span id="remainingBalance">0</span></p>
+    </div>
+
+    <!-- Expense List -->
+    <h3>Expense History</h3>
+    <div id="expenseList"></div>
+
+    <button onclick="resetAll()">Reset</button>
+
+    <script>
+        let totalBudget = 0;
+        let expenses = [];
+
+        function setBudget() {
+            let val = document.getElementById("budgetInput").value;
+            if (val === "" || val < 0) { alert("Enter valid budget"); return; }
+            totalBudget = parseFloat(val);
+            document.getElementById("totalBudget").innerText = totalBudget;
+            updateSummary();
+        }
+
+        function addExpense() {
+            let title = document.getElementById("expenseTitle").value;
+            let amount = document.getElementById("expenseAmount").value;
+            if (title === "" || amount === "" || amount <= 0) { alert("Enter valid expense"); return; }
+            expenses.push({ title, amount: parseFloat(amount) });
+            showExpenses();
+            updateSummary();
+            document.getElementById("expenseTitle").value = "";
+            document.getElementById("expenseAmount").value = "";
+        }
+
+        function showExpenses() {
+            let list = document.getElementById("expenseList");
+            list.innerHTML = "";
+            expenses.forEach((exp, index) => {
+                list.innerHTML += `<div class="expense">${exp.title} - ₹${exp.amount} 
+          <button onclick="deleteExpense(${index})">X</button></div>`;
+            });
+        }
+
+        function deleteExpense(i) {
+            expenses.splice(i, 1);
+            showExpenses();
+            updateSummary();
+        }
+
+        function updateSummary() {
+            let total = 0;
+            for (let exp of expenses) {
+                total += exp.amount;
+            }
+            document.getElementById("totalExpenses").innerText = total;
+            document.getElementById("remainingBalance").innerText = totalBudget - total;
+        }
+
+        function resetAll() {
+            totalBudget = 0;
+            expenses = [];
+            document.getElementById("totalBudget").innerText = 0;
+            document.getElementById("totalExpenses").innerText = 0;
+            document.getElementById("remainingBalance").innerText = 0;
+            document.getElementById("expenseList").innerHTML = "";
+        }
+    </script>
+</body>
+
+</html>

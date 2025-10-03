@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Salary Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        input {
+            margin: 5px 0;
+            width: 100%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 10px;
+        }
+
+        #results {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Salary Calculator</h2>
+
+    <label>Basic Salary:</label>
+    <input type="number" id="basicSalary" placeholder="Enter salary">
+
+    <label>Allowances (optional):</label>
+    <input type="number" id="allowances" placeholder="Enter allowances">
+
+    <label>Deductions (optional):</label>
+    <input type="number" id="deductions" placeholder="Enter deductions">
+
+    <label>Overtime Hours (optional):</label>
+    <input type="number" id="overtimeHours" placeholder="Enter hours">
+
+    <label>Overtime Rate (optional):</label>
+    <input type="number" id="overtimeRate" placeholder="Enter rate">
+
+    <button id="calculateBtn">Calculate</button>
+    <button id="resetBtn">Reset</button>
+
+    <div id="results">
+        <h3>Results:</h3>
+        <p id="grossSalary"></p>
+        <p id="totalDeductions"></p>
+        <p id="netSalary"></p>
+        <p id="overtimeEarnings"></p>
+        <p id="totalSalary"></p>
+    </div>
+
+    <p class="error" id="errorMsg"></p>
+
+    <script>
+        // Get elements
+        const basicSalary = document.getElementById("basicSalary");
+        const allowances = document.getElementById("allowances");
+        const deductions = document.getElementById("deductions");
+        const overtimeHours = document.getElementById("overtimeHours");
+        const overtimeRate = document.getElementById("overtimeRate");
+
+        const calculateBtn = document.getElementById("calculateBtn");
+        const resetBtn = document.getElementById("resetBtn");
+
+        const resultsDiv = document.getElementById("results");
+        const grossSalaryP = document.getElementById("grossSalary");
+        const totalDeductionsP = document.getElementById("totalDeductions");
+        const netSalaryP = document.getElementById("netSalary");
+        const overtimeEarningsP = document.getElementById("overtimeEarnings");
+        const totalSalaryP = document.getElementById("totalSalary");
+        const errorMsg = document.getElementById("errorMsg");
+
+        // Calculate salary
+        calculateBtn.addEventListener("click", function () {
+            errorMsg.textContent = "";
+
+            let basic = Number(basicSalary.value);
+            let allow = Number(allowances.value) || 0;
+            let deduct = Number(deductions.value) || 0;
+            let otHours = Number(overtimeHours.value) || 0;
+            let otRate = Number(overtimeRate.value) || 0;
+
+            // Validate basic salary
+            if (basic < 0 || isNaN(basic)) {
+                errorMsg.textContent = "Please enter a valid basic salary.";
+                return;
+            }
+
+            // Calculations
+            let overtimeEarnings = otHours * otRate;
+            let grossSalary = basic + allow;
+            let netSalary = grossSalary - deduct;
+            let totalSalary = netSalary + overtimeEarnings;
+
+            // Show results
+            grossSalaryP.textContent = "Gross Salary: " + grossSalary;
+            totalDeductionsP.textContent = "Total Deductions: " + deduct;
+            netSalaryP.textContent = "Net Salary: " + netSalary;
+            overtimeEarningsP.textContent = "Overtime Earnings: " + overtimeEarnings;
+            totalSalaryP.textContent = "Total Salary: " + totalSalary;
+
+            resultsDiv.style.display = "block";
+        });
+
+        // Reset form
+        resetBtn.addEventListener("click", function () {
+            basicSalary.value = "";
+            allowances.value = "";
+            deductions.value = "";
+            overtimeHours.value = "";
+            overtimeRate.value = "";
+            resultsDiv.style.display = "none";
+            errorMsg.textContent = "";
+        });
+    </script>
+</body>
+
+</html>
